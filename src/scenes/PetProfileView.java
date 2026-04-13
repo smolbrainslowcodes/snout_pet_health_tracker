@@ -15,6 +15,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 import models.Pet;
+import models.PetRepository;
 
 import java.io.File;
 import java.util.LinkedHashMap;
@@ -64,9 +65,17 @@ public class PetProfileView {
         actions.setAlignment(Pos.CENTER);
         Button editBtn = new Button("Edit Profile");
         editBtn.getStyleClass().add("secondary-button");
-        Button historyBtn = new Button("View History");
-        historyBtn.getStyleClass().add("secondary-button");
-        actions.getChildren().addAll(editBtn, historyBtn);
+        editBtn.setOnAction(e -> stage.setScene(PetFormView.getScene(stage, pet)));
+        
+        Button deleteBtn = new Button("Delete Pet");
+        deleteBtn.getStyleClass().add("secondary-button");
+        deleteBtn.setStyle("-fx-text-fill: #ff4d4d; -fx-border-color: #ff4d4d;");
+        deleteBtn.setOnAction(e -> {
+            PetRepository.getInstance().removePet(pet);
+            stage.setScene(DashboardView.getScene(stage));
+        });
+        
+        actions.getChildren().addAll(editBtn, deleteBtn);
 
         header.getChildren().addAll(imageView, actions);
 
@@ -106,6 +115,7 @@ public class PetProfileView {
         }
         Button addReminderBtn = new Button("+ Add Reminder");
         addReminderBtn.getStyleClass().add("secondary-button");
+        addReminderBtn.setOnAction(e -> stage.setScene(ReminderFormView.getScene(stage, pet)));
         box2.getChildren().add(addReminderBtn);
 
         // BOX 3: Details

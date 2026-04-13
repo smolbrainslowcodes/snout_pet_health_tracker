@@ -12,8 +12,8 @@ import javafx.stage.Stage;
 import models.Pet;
 
 import java.io.File;
-import java.util.Arrays;
 import java.util.List;
+import models.PetRepository;
 
 public class DashboardView {
 
@@ -36,10 +36,7 @@ public class DashboardView {
         VBox petsFlow = new VBox(15);
         petsFlow.setAlignment(Pos.CENTER);
 
-        List<Pet> myPets = Arrays.asList(
-            new Pet("Buddy", "2020-05-14", "65 lbs", "Dog", "Male", "Golden Retriever", "None", "Heartworm Preventative", "Rabies (exp 2026), DHPP", "Dr. Smith (555-0199)", "Purina Pro Plan", "Microchip 9810200000", "", Arrays.asList("Upcoming Vet Appointment: May 20th", "Heartworm pill due in 3 days")),
-            new Pet("Luna", "2021-11-03", "28 lbs", "Dog", "Female", "French Bulldog", "Chicken", "Apoquel", "Rabies, Bordetella", "Dr. Jones (555-0288)", "Salmon limited ingredient", "Tag #1234", "", Arrays.asList("Give Apoquel daily"))
-        );
+        List<Pet> myPets = PetRepository.getInstance().getPets();
 
         for (Pet pet : myPets) {
             PetCard card = new PetCard(pet);
@@ -52,7 +49,7 @@ public class DashboardView {
         Button addPetBtn = new Button("+ Add another pet");
         addPetBtn.getStyleClass().add("secondary-button");
         addPetBtn.setMaxWidth(Double.MAX_VALUE);
-        addPetBtn.setOnAction(e -> stage.setScene(SignupView.getScene(stage)));
+        addPetBtn.setOnAction(e -> stage.setScene(PetFormView.getScene(stage, null)));
 
         Button logoutBtn = new Button("Logout");
         logoutBtn.getStyleClass().add("secondary-button");
