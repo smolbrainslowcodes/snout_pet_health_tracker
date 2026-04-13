@@ -1,0 +1,17 @@
+{
+  "folders": [
+    {
+      "path": "backend",
+      "name": "backend (Spring Boot API)"
+    },
+    {
+      "path": "snout_pet_health_tracker-main",
+      "name": "javafx-client"
+    }
+  ],
+  "settings": {
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.import.maven.enabled": true,
+    "java.import.gradle.enabled": false
+  }
+}
